@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IAE 산스 글자 폭 비교 (시안)</title>
+<style>@font-face{font-family:'W0';src:url('fonts/w0/IAESansV3-1Text_2612041236.ttf') format('truetype');font-weight:400;font-display:swap}@font-face{font-family:'W0';src:url('fonts/w0/IAESansV3-2Strong_2612041236.ttf') format('truetype');font-weight:600;font-display:swap}@font-face{font-family:'W0';src:url('fonts/w0/IAESansV3-3Title_2612041236.ttf') format('truetype');font-weight:700;font-display:swap}@font-face{font-family:'W0';src:url('fonts/w0/IAESansV3-4Cover_2612041236.ttf') format('truetype');font-weight:900;font-display:swap}@font-face{font-family:'W1';src:url('fonts/w1/IAESansV3-1Text_2612041236.ttf') format('truetype');font-weight:400;font-display:swap}@font-face{font-family:'W1';src:url('fonts/w1/IAESansV3-2Strong_2612041236.ttf') format('truetype');font-weight:600;font-display:swap}@font-face{font-family:'W1';src:url('fonts/w1/IAESansV3-3Title_2612041236.ttf') format('truetype');font-weight:700;font-display:swap}@font-face{font-family:'W1';src:url('fonts/w1/IAESansV3-4Cover_2612041236.ttf') format('truetype');font-weight:900;font-display:swap}@font-face{font-family:'W2';src:url('fonts/w2/IAESansV3-1Text_2612041236.ttf') format('truetype');font-weight:400;font-display:swap}@font-face{font-family:'W2';src:url('fonts/w2/IAESansV3-2Strong_2612041236.ttf') format('truetype');font-weight:600;font-display:swap}@font-face{font-family:'W2';src:url('fonts/w2/IAESansV3-3Title_2612041236.ttf') format('truetype');font-weight:700;font-display:swap}@font-face{font-family:'W2';src:url('fonts/w2/IAESansV3-4Cover_2612041236.ttf') format('truetype');font-weight:900;font-display:swap}@font-face{font-family:'W3';src:url('fonts/w3/IAESansV3-1Text_2612041236.ttf') format('truetype');font-weight:400;font-display:swap}@font-face{font-family:'W3';src:url('fonts/w3/IAESansV3-2Strong_2612041236.ttf') format('truetype');font-weight:600;font-display:swap}@font-face{font-family:'W3';src:url('fonts/w3/IAESansV3-3Title_2612041236.ttf') format('truetype');font-weight:700;font-display:swap}@font-face{font-family:'W3';src:url('fonts/w3/IAESansV3-4Cover_2612041236.ttf') format('truetype');font-weight:900;font-display:swap}@font-face{font-family:'V9';src:url('fonts/v9/IAESans-1Text_2611281409.ttf') format('truetype');font-weight:400;font-display:swap}@font-face{font-family:'V9';src:url('fonts/v9/IAESans-2Strong_2611281409.ttf') format('truetype');font-weight:600;font-display:swap}@font-face{font-family:'V9';src:url('fonts/v9/IAESans-3Title_2611281409.ttf') format('truetype');font-weight:700;font-display:swap}@font-face{font-family:'V9';src:url('fonts/v9/IAESans-4Cover_2611281409.ttf') format('truetype');font-weight:900;font-display:swap}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:'Malgun Gothic','맑은 고딕',sans-serif;color:#222;background:#fff;line-height:1.6;font-size:15px;word-break:keep-all}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+header{padding:44px 0 18px}
+h1{font-size:32px;margin:0 0 8px;color:#0068B7}
+header p{margin:0;color:#444;max-width:860px}
+nav{position:sticky;top:0;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);border-bottom:1px solid #D7DCE2;z-index:5}
+nav .wrap{display:flex;gap:24px;height:48px;align-items:center}
+nav a{text-decoration:none;color:#222;font-weight:700;font-size:14px}nav a:hover{color:#0068B7}
+section{padding:44px 0 6px}
+h2{font-size:24px;color:#0068B7;margin:0 0 6px}
+.sub{margin:0 0 16px;color:#444;max-width:900px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;background:#F1F8FF;border-radius:8px;padding:14px 16px;margin-bottom:10px}
+.ctl input[type=text]{flex:1;min-width:300px;font:inherit;font-size:16px;padding:8px 10px;border:1px solid #9EC7F3;border-radius:4px}
+.ctl label,.ctl .cap{display:flex;gap:8px;align-items:center;color:#444;font-size:14px;font-weight:700}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{font:inherit;font-weight:700;font-size:14px;padding:7px 12px;border:1px solid #9EC7F3;background:#fff;color:#0068B7;border-radius:4px;cursor:pointer}
+.seg button.on{background:#0068B7;color:#fff;border-color:#0068B7}
+.row{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center;border-top:1px solid #D7DCE2;padding:10px 0}
+.rows .row:last-child{border-bottom:1px solid #D7DCE2}
+.lab b{display:block;font-size:16px;color:#0068B7;line-height:1.3}.lab span{color:#6B6B6B;font-size:13px}.lab i{font-style:normal}
+.lab em{display:block;font-style:normal;font-weight:700;font-size:13px;color:#222}
+.spec{margin:0;white-space:nowrap;overflow:hidden;line-height:1.25;color:#222}
+.row.ref .lab b{color:#6B6B6B}.row.ref .spec{color:#8A8A8A}
+.logo{--cs:clamp(34px,6.2vw,76px)}
+.logo img{display:block;height:calc(var(--cs)*.856);width:auto;max-width:100%}
+.logo .spec{font-size:var(--cs);font-weight:900;color:#0068B7;line-height:1.1}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{border:1px solid #D7DCE2;border-radius:6px;padding:18px 22px 20px}
+.card .tagl{font-size:13px;color:#6B6B6B;margin-bottom:10px}.card .tagl b{color:#0068B7;font-size:15px;margin-right:8px}
+.card h4{font-weight:600;font-size:1.12em;margin:0 0 6px;color:#0068B7}
+.card .bd{font-size:17px}.card p{margin:0;font-weight:400;line-height:1.75;color:#222}.card p b{font-weight:600}
+.card .fn{margin-top:10px;font-size:.76em;color:#444}
+.mock{display:grid;grid-template-columns:1fr 1fr;gap:18px;--ft:'W2';--fb:'W2'}
+.cover{background:#0068B7;color:#fff;border-radius:6px;padding:38px 36px;min-height:330px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.cover .tg{font-family:var(--fb);font-weight:600;font-size:18px}
+.cover .tt{font-family:var(--ft);font-weight:900;font-size:52px;line-height:1.15;margin:6px 0 10px;white-space:nowrap}
+.cover .st{font-family:var(--ft);font-weight:700;font-size:25px;white-space:nowrap}
+.page{border:1px solid #D7DCE2;border-radius:6px;padding:30px 32px}
+.page h3{font-family:var(--ft);font-weight:700;font-size:28px;color:#0068B7;margin:0 0 12px;line-height:1.3}
+.page h4{font-family:var(--fb);font-weight:600;font-size:18px;margin:0 0 6px}
+.page p{font-family:var(--fb);font-weight:400;font-size:16px;line-height:1.75;margin:0 0 12px}.page p b{font-weight:600}
+.pick{font-weight:700;color:#0068B7;margin:10px 0 14px}
+table{border-collapse:collapse;width:100%;max-width:940px}
+th,td{border-bottom:1px solid #D7DCE2;padding:9px 12px;text-align:right;font-size:15px}th:first-child,td:first-child{text-align:left}
+thead th{color:#6B6B6B;font-size:13px;font-weight:700}
+.note{color:#6B6B6B;font-size:13px;margin:10px 0 0}
+footer{margin-top:60px;border-top:1px solid #D7DCE2;padding:20px 0 50px;color:#6B6B6B;font-size:13px}
+@media(max-width:900px){.grid2,.mock{grid-template-columns:1fr}.row{grid-template-columns:1fr;gap:2px}nav a{font-size:13px}}
+nav a.home{color:#0068B7;margin-right:auto}footer a{color:#0068B7}
+@media(max-width:900px){nav .wrap{gap:14px;overflow-x:auto}nav a{white-space:nowrap}nav a.home{margin-right:0}}
+</style></head><body>
+<header><div class="wrap"><h1>IAE 산스 글자 폭 비교</h1><p>글자 폭 시안 네 판(넓음, 조금 넓음, 중간, 좁음)을 같은 글로 나란히 놓았습니다. 숫자는 한글 한 글자의 가로를 세로로 나눈 값입니다. 제목과 표지 굵기는 네 판의 글자 사이 간격이 같고, 본문과 강조 굵기는 폭을 따라 조금씩 좁아집니다.</p></div></header>
+<nav><div class="wrap"><a class="home" href="index.html">IAE 산스 소개</a><a href="#line">한 줄 비교</a><a href="#logo">로고타입 대조</a><a href="#body">본문</a><a href="#combo">조합 미리 보기</a><a href="#nums">수치</a></div></nav>
+
+<section id="line"><div class="wrap"><h2>한 줄 비교</h2>
+<p class="sub">글과 굵기, 크기를 바꾸면 다섯 줄이 함께 바뀝니다. 이름 아래의 백분율은 가장 넓은 판인 넓음을 100으로 본 줄 길이입니다.</p>
+<div class="ctl"><input id="txt" type="text" value="고등기술연구원 연구 결과 보고서 2032" spellcheck="false" aria-label="비교할 글">
+<div class="seg" id="wts"><button data-wt="400">1 본문</button><button data-wt="600">2 강조</button><button data-wt="700">3 제목</button><button data-wt="900">4 표지</button></div>
+<label>크기 <input id="size" type="range" min="14" max="110" value="44"></label>
+<label><input id="ref" type="checkbox" checked> 11월 판 함께 보기</label></div>
+<div class="rows"><div class="row"><div class="lab"><b>넓음</b><span><i data-ratio="0">1.31</i> : 1</span><em data-len="0"></em></div><p class="spec" style="font-family:'W0'"><span></span></p></div><div class="row"><div class="lab"><b>조금 넓음</b><span><i data-ratio="1">1.20</i> : 1</span><em data-len="1"></em></div><p class="spec" style="font-family:'W1'"><span></span></p></div><div class="row"><div class="lab"><b>중간</b><span><i data-ratio="2">1.10</i> : 1</span><em data-len="2"></em></div><p class="spec" style="font-family:'W2'"><span></span></p></div><div class="row"><div class="lab"><b>좁음</b><span><i data-ratio="3">1.00</i> : 1</span><em data-len="3"></em></div><p class="spec" style="font-family:'W3'"><span></span></p></div><div class="row ref" id="refrow"><div class="lab"><b>11월 판 (참고)</b><span>11월 28일 빌드</span><em data-len="4"></em></div><p class="spec" style="font-family:'V9'"><span></span></p></div></div></div></section>
+
+<section id="logo"><div class="wrap"><h2>로고타입 대조</h2>
+<p class="sub">맨 위는 1995년 매뉴얼의 로고타입이고, 아래 네 줄은 표지 굵기입니다. 글자 높이를 같게 맞추었습니다.</p>
+<div class="rows logo"><div class="row"><div class="lab"><b>로고타입</b><span>1995년 매뉴얼 AD 32</span></div><img src="files/로고타입_원고_AD32_2612041308.png" alt="1995년 매뉴얼에 실린 고등기술연구원 한글 로고타입"></div><div class="row"><div class="lab"><b>넓음</b><span>1.31 : 1</span></div><p class="spec" style="font-family:'W0'">고등기술연구원</p></div><div class="row"><div class="lab"><b>조금 넓음</b><span>1.20 : 1</span></div><p class="spec" style="font-family:'W1'">고등기술연구원</p></div><div class="row"><div class="lab"><b>중간</b><span>1.10 : 1</span></div><p class="spec" style="font-family:'W2'">고등기술연구원</p></div><div class="row"><div class="lab"><b>좁음</b><span>1.00 : 1</span></div><p class="spec" style="font-family:'W3'">고등기술연구원</p></div></div></div></section>
+
+<section id="body"><div class="wrap"><h2>본문</h2>
+<p class="sub">같은 문단을 본문 굵기로 짰습니다. 소제목과 굵은 낱말은 강조 굵기입니다. 한 줄에 들어가는 글자 수를 견주어 보십시오.</p>
+<div class="ctl"><label>본문 크기 <input id="bsize" type="range" min="12" max="24" value="17"><span id="bsv">17px</span></label></div>
+<div class="grid2" id="cards"><div class="card"><div class="tagl"><b>넓음</b>1.10 : 1</div><div class="bd" style="font-family:'W0'"><h4>문서를 위한 서체</h4><p>연구원의 문장에는 한글과 영문 약어, 숫자와 단위가 함께 놓입니다. <b>탄소 포집·활용·저장, 수소 생산·저장·활용</b> 같은 기술의 이름 곁에 CO2와 H2, 과제번호와 연도가 나란히 쓰입니다. IAE 산스는 이 문장을 한 벌의 글자로 쓰기 위한 제안입니다.</p><p class="fn">각주 크기 견본. 과제번호 2026-0412, 2032년 12월 31일까지.</p></div></div><div class="card"><div class="tagl"><b>조금 넓음</b>1.05 : 1</div><div class="bd" style="font-family:'W1'"><h4>문서를 위한 서체</h4><p>연구원의 문장에는 한글과 영문 약어, 숫자와 단위가 함께 놓입니다. <b>탄소 포집·활용·저장, 수소 생산·저장·활용</b> 같은 기술의 이름 곁에 CO2와 H2, 과제번호와 연도가 나란히 쓰입니다. IAE 산스는 이 문장을 한 벌의 글자로 쓰기 위한 제안입니다.</p><p class="fn">각주 크기 견본. 과제번호 2026-0412, 2032년 12월 31일까지.</p></div></div><div class="card"><div class="tagl"><b>중간</b>1.00 : 1</div><div class="bd" style="font-family:'W2'"><h4>문서를 위한 서체</h4><p>연구원의 문장에는 한글과 영문 약어, 숫자와 단위가 함께 놓입니다. <b>탄소 포집·활용·저장, 수소 생산·저장·활용</b> 같은 기술의 이름 곁에 CO2와 H2, 과제번호와 연도가 나란히 쓰입니다. IAE 산스는 이 문장을 한 벌의 글자로 쓰기 위한 제안입니다.</p><p class="fn">각주 크기 견본. 과제번호 2026-0412, 2032년 12월 31일까지.</p></div></div><div class="card"><div class="tagl"><b>좁음</b>0.95 : 1</div><div class="bd" style="font-family:'W3'"><h4>문서를 위한 서체</h4><p>연구원의 문장에는 한글과 영문 약어, 숫자와 단위가 함께 놓입니다. <b>탄소 포집·활용·저장, 수소 생산·저장·활용</b> 같은 기술의 이름 곁에 CO2와 H2, 과제번호와 연도가 나란히 쓰입니다. IAE 산스는 이 문장을 한 벌의 글자로 쓰기 위한 제안입니다.</p><p class="fn">각주 크기 견본. 과제번호 2026-0412, 2032년 12월 31일까지.</p></div></div></div></div></section>
+
+<section id="combo"><div class="wrap"><h2>조합 미리 보기</h2>
+<p class="sub">제목·표지의 폭과 본문·강조의 폭을 따로 골라 한 문서에 놓아 볼 수 있습니다.</p>
+<div class="ctl"><span class="cap">제목·표지</span><div class="seg" id="segt"><button data-ct="0">넓음 1.31</button><button data-ct="1">조금 넓음 1.20</button><button data-ct="2">중간 1.10</button><button data-ct="3">좁음 1.00</button></div></div>
+<div class="ctl"><span class="cap">본문·강조</span><div class="seg" id="segb"><button data-cb="0">넓음 1.10</button><button data-cb="1">조금 넓음 1.05</button><button data-cb="2">중간 1.00</button><button data-cb="3">좁음 0.95</button></div></div>
+<p class="pick" id="pick"></p>
+<div class="mock" id="mock"><div class="cover"><div class="tg">IAE Vision 2032</div><div class="tt">고등기술연구원</div><div class="st">혁신 기술과 실용적 가치</div></div>
+<div class="page"><h3>연구 결과 보고서 2032</h3><h4>문서를 위한 서체</h4><p>연구원의 문장에는 한글과 영문 약어, 숫자와 단위가 함께 놓입니다. <b>탄소 포집·활용·저장, 수소 생산·저장·활용</b> 같은 기술의 이름 곁에 CO2와 H2, 과제번호와 연도가 나란히 쓰입니다. IAE 산스는 이 문장을 한 벌의 글자로 쓰기 위한 제안입니다.</p><h4>굵기 구성</h4><p>본문, 강조, 제목, 표지 네 가지 굵기로 구성하였습니다.</p></div></div></div></section>
+
+<section id="nums"><div class="wrap"><h2>수치</h2>
+<table><thead><tr><th>판</th><th>제목·표지 가로:세로</th><th>줄 길이</th><th>본문·강조 가로:세로</th><th>줄 길이</th><th>세로획/가로획 (본문 · 강조 · 제목 · 표지)</th></tr></thead><tbody><tr><td>넓음</td><td>1.31</td><td>100%</td><td>1.10</td><td>100%</td><td>11/7 · 17/12 · 19/9 · 24/12</td></tr><tr><td>조금 넓음</td><td>1.20</td><td>92%</td><td>1.05</td><td>95%</td><td>10/7 · 16/12 · 18/9 · 23/12</td></tr><tr><td>중간</td><td>1.10</td><td>85%</td><td>1.00</td><td>91%</td><td>10/7 · 16/12 · 17/9 · 21/12</td></tr><tr><td>좁음</td><td>1.00</td><td>78%</td><td>0.95</td><td>86%</td><td>10/7 · 15/12 · 16/9 · 20/12</td></tr></tbody></table>
+<p class="note">줄 길이는 넓음을 100으로 본 한글 한 칸의 폭입니다. 획 굵기는 글자 높이를 100으로 본 값입니다.</p></div></section>
+<footer><div class="wrap">시안 · 글자 폭 검토용입니다. <a href="index.html">IAE 산스 소개</a></div></footer>
+<script>
+const WD=[{"n": "넓음", "t": "1.31", "b": "1.10", "at": 1063, "ab": 933, "sv": [11, 17, 19, 24], "sh": [7, 12, 9, 12]}, {"n": "조금 넓음", "t": "1.20", "b": "1.05", "at": 978, "ab": 891, "sv": [10, 16, 18, 23], "sh": [7, 12, 9, 12]}, {"n": "중간", "t": "1.10", "b": "1.00", "at": 901, "ab": 848, "sv": [10, 16, 17, 21], "sh": [7, 12, 9, 12]}, {"n": "좁음", "t": "1.00", "b": "0.95", "at": 824, "ab": 806, "sv": [10, 15, 16, 20], "sh": [7, 12, 9, 12]}],Q=new URLSearchParams(location.search);
+const specs=[...document.querySelectorAll('#line .spec')],txt=document.getElementById('txt'),size=document.getElementById('size');
+let wt=+(Q.get('wt')||900);
+function measure(){const ws=specs.map(p=>p.firstElementChild.getBoundingClientRect().width);specs.forEach((p,i)=>{p.parentElement.querySelector('[data-len]').textContent=ws[0]?Math.round(ws[i]/ws[0]*100)+'%':''})}
+function upd(){const s=txt.value||' ';specs.forEach(p=>{p.firstElementChild.textContent=s;p.style.fontWeight=wt;p.style.fontSize=size.value+'px'});
+document.querySelectorAll('#wts button').forEach(b=>b.classList.toggle('on',+b.dataset.wt===wt));
+document.querySelectorAll('[data-ratio]').forEach(e=>e.textContent=WD[+e.dataset.ratio][wt>=700?'t':'b']);measure();setTimeout(measure,400)}
+document.querySelectorAll('#wts button').forEach(b=>b.onclick=()=>{wt=+b.dataset.wt;upd()});
+txt.oninput=upd;size.oninput=upd;if(Q.get('sz'))size.value=Q.get('sz');
+document.getElementById('ref').onchange=e=>document.getElementById('refrow').style.display=e.target.checked?'':'none';
+document.fonts.addEventListener('loadingdone',measure);document.fonts.ready.then(measure);
+const bs=document.getElementById('bsize');bs.oninput=()=>{document.querySelectorAll('#cards .bd').forEach(e=>e.style.fontSize=bs.value+'px');document.getElementById('bsv').textContent=bs.value+'px'};
+let ct=+(Q.get('ct')||2),cb=+(Q.get('cb')||2);const mock=document.getElementById('mock');
+function combo(){mock.style.setProperty('--ft',"'W"+ct+"'");mock.style.setProperty('--fb',"'W"+cb+"'");
+document.querySelectorAll('#segt button').forEach(b=>b.classList.toggle('on',+b.dataset.ct===ct));document.querySelectorAll('#segb button').forEach(b=>b.classList.toggle('on',+b.dataset.cb===cb));
+document.getElementById('pick').textContent='제목·표지 '+WD[ct].n+' ('+WD[ct].t+') + 본문·강조 '+WD[cb].n+' ('+WD[cb].b+')'}
+document.querySelectorAll('#segt button').forEach(b=>b.onclick=()=>{ct=+b.dataset.ct;combo()});
+document.querySelectorAll('#segb button').forEach(b=>b.onclick=()=>{cb=+b.dataset.cb;combo()});
+upd();combo();
+</script></body></html>
